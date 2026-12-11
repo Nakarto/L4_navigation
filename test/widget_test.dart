@@ -54,7 +54,7 @@ void main() {
       expect(find.text('Open'), findsNWidgets(2));
       expect(find.byType(ListTile), findsNWidgets(2));
     },
-    skip: true, // TODO(Step 7): enable when rows show the Open/Done status
+    skip: false,
   );
 
   testWidgets(
@@ -104,7 +104,7 @@ void main() {
       expect(find.text('Done'), findsOneWidget);
       expect(find.text('Open'), findsNothing);
     },
-    skip: true, // TODO(Step 7): enable when a row opens DetailScreen
+    skip: false,
   );
 
   testWidgets(
@@ -120,7 +120,7 @@ void main() {
       expect(find.text('Open'), findsOneWidget);
       expect(find.text('Done'), findsNothing);
     },
-    skip: true, // TODO(Step 7): enable when a row opens DetailScreen
+    skip: false,
   );
 
   testWidgets(
@@ -159,11 +159,14 @@ void main() {
         debugPrint = original; // restore before the test ends
       }
 
+      // Show the captured lifecycle log in the test output (evidence).
+      // ignore: avoid_print
+      print(log.join('\n'));
       expect(
         log.where((m) => m.startsWith('Detail:') || m.startsWith('App:')).toList(),
         ['Detail: initState', 'App: paused', 'Detail: dispose'],
       );
     },
-    skip: true, // TODO(Step 8): enable when Detail logs its lifecycle
+    skip: false,
   );
 }
